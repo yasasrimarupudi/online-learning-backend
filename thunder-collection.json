@@ -1,0 +1,238 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Online Learning Platform API",
+  "dateExported": "2025-09-03",
+  "requests": [
+    {
+      "name": "Register Learner",
+      "url": "http://localhost:5000/api/auth/register",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": {
+          "name": "John Doe",
+          "email": "john@example.com",
+          "password": "securePassword123",
+          "mobile": "+919876543210",
+          "targetExam": "UPSC",
+          "preferredLanguage": "English"
+        }
+      }
+    },
+    {
+      "name": "Register Educator",
+      "url": "http://localhost:5000/api/auth/educator/register",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": {
+          "name": "Dr. Sarah Kumar",
+          "email": "sarah@example.com",
+          "password": "securePassword123",
+          "mobile": "+919876543211",
+          "subjects": ["Mathematics", "Physics"],
+          "qualification": "PhD in Physics, IIT Delhi",
+          "experience": 8,
+          "bio": "8+ years of teaching experience..."
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "url": "http://localhost:5000/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": {
+          "email": "john@example.com",
+          "password": "securePassword123",
+          "role": "learner"
+        }
+      }
+    },
+    {
+      "name": "Get Courses",
+      "url": "http://localhost:5000/api/courses",
+      "method": "GET"
+    },
+    {
+      "name": "Get Course Details",
+      "url": "http://localhost:5000/api/courses/1",
+      "method": "GET"
+    },
+    {
+      "name": "Enroll Course",
+      "url": "http://localhost:5000/api/courses/1/enroll",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Get Lesson",
+      "url": "http://localhost:5000/api/lessons/1",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Update Progress",
+      "url": "http://localhost:5000/api/lessons/1/progress",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": {
+          "watchedDuration": 1350,
+          "totalDuration": 2700,
+          "completed": false
+        }
+      }
+    },
+    {
+      "name": "Save Notes",
+      "url": "http://localhost:5000/api/lessons/1/notes",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": {
+          "timestamp": 845,
+          "note": "Important formula: F = ma"
+        }
+      }
+    },
+    {
+      "name": "Get Live Classes",
+      "url": "http://localhost:5000/api/live-classes/schedule",
+      "method": "GET"
+    },
+    {
+      "name": "Join Live Class",
+      "url": "http://localhost:5000/api/live-classes/1/join",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Ask Question in Live Class",
+      "url": "http://localhost:5000/api/live-classes/1/questions",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": {
+          "question": "Can you explain Newton's 2nd Law?",
+          "timestamp": 1520
+        }
+      }
+    },
+    {
+      "name": "Get Tests",
+      "url": "http://localhost:5000/api/tests",
+      "method": "GET"
+    },
+    {
+      "name": "Start Test",
+      "url": "http://localhost:5000/api/tests/1/start",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Submit Test",
+      "url": "http://localhost:5000/api/tests/SESSION123/submit",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": {
+          "answers": [
+            {
+              "questionId": 1,
+              "selectedOption": 2
+            }
+          ],
+          "timeSpent": 9500
+        }
+      }
+    },
+    {
+      "name": "Get Educators",
+      "url": "http://localhost:5000/api/educators",
+      "method": "GET"
+    },
+    {
+      "name": "Get Educator Profile",
+      "url": "http://localhost:5000/api/educators/1",
+      "method": "GET"
+    },
+    {
+      "name": "Follow Educator",
+      "url": "http://localhost:5000/api/educators/1/follow",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Progress Dashboard",
+      "url": "http://localhost:5000/api/progress/dashboard",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Course Progress",
+      "url": "http://localhost:5000/api/progress/course/1",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      }
+    },
+    {
+      "name": "Get Subscription Plans",
+      "url": "http://localhost:5000/api/subscriptions/plans",
+      "method": "GET"
+    },
+    {
+      "name": "Purchase Subscription",
+      "url": "http://localhost:5000/api/subscriptions/purchase",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "token": "{{jwtToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": {
+          "planId": 1,
+          "paymentMethod": "card"
+        }
+      }
+    }
+  ]
+}
